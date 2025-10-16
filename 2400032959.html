@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User List</title>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    h2 {
+      color: #333;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <h2>User List</h2>
+  <p id="status">Loading users...</p>
+  <ul id="userList"></ul>
+
+  <script>
+    const status = document.getElementById('status');
+    const userList = document.getElementById('userList');
+
+    axios.get('https://jsonplaceholder.typicode.com/users')
+      .then(response => {
+        const users = response.data;
+        status.textContent = ''; // clear loading message
+
+        users.forEach(user => {
+          const li = document.createElement('li');
+          li.innerHTML = `
+            <strong>${user.name}</strong><br>
+            Email: ${user.email}<br>
+            Phone: ${user.phone}
+          `;
+          userList.appendChild(li);
+        });
+      })
+      .catch(error => {
+        console.error(error);
+        status.textContent = 'Failed to fetch users. Please try again.';
+        status.classList.add('error');
+      });
+  </script>
+</body>
+</html>
